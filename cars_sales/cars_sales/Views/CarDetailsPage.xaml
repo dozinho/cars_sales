@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="cars_sales.Views.CarDetailsPage"
+             Title="Car Details">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="16">
+
+            <!-- Role badge (non-blocking, replaces modal alerts) -->
+            <Frame Padding="8,6"
+                   HasShadow="False"
+                   CornerRadius="8"
+                   BackgroundColor="{Binding Source={x:Reference RoleBadge}, Path=TextColor}">
+                <Label x:Name="RoleBadge"
+                       Text="User Mode"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center" />
+            </Frame>
+
+            <!-- Car Image -->
+            <Frame BackgroundColor="#F5F5F5"
+                   HeightRequest="200"
+                   CornerRadius="10">
+                <Image Source="{Binding DisplayImage}"
+                       HeightRequest="200"
+                       Aspect="AspectFill"
+                       HorizontalOptions="Center" />
+            </Frame>
+
+            <!-- Make / Model -->
+            <Label Text="{Binding Make}"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="Black" />
+            <Label Text="{Binding Model}"
+                   FontSize="22"
+                   TextColor="Gray" />
+
+            <!-- Price -->
+            <Frame BackgroundColor="#4CAF50"
+                   Padding="15"
+                   CornerRadius="8"
+                   Margin="0,4,0,0">
+                <Label Text="{Binding Price, StringFormat='Price: ${0:N0}'}"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center" />
+            </Frame>
+
+            <!-- Quick specs -->
+            <Grid ColumnDefinitions="*,*"
+                  RowSpacing="6"
+                  Margin="0,10,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Label Grid.Row="0" Grid.Column="0" Text="Year:"  FontAttributes="Bold"/>
+                <Label Grid.Row="0" Grid.Column="1" Text="{Binding Year}" TextColor="Gray"/>
+
+                <Label Grid.Row="1" Grid.Column="0" Text="Color:" FontAttributes="Bold"/>
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding Color}" TextColor="Gray"/>
+
+                <Label Grid.Row="2" Grid.Column="0" Text="Status:" FontAttributes="Bold"/>
+                <Label Grid.Row="2" Grid.Column="1" Text="{Binding IsActive, StringFormat='{0:Available;Available;Unavailable}'}" TextColor="Green"/>
+            </Grid>
+
+            <!-- Description -->
+            <Label Text="Description"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   Margin="0,18,0,4"/>
+            <Label Text="{Binding Description}"
+                   FontSize="14"
+                   TextColor="Gray"
+                   LineBreakMode="WordWrap" />
+
+            <!-- More details -->
+            <Grid ColumnDefinitions="*,*"
+                  RowSpacing="6"
+                  Margin="0,10,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Label Grid.Row="0" Grid.Column="0" Text="Mileage:" FontAttributes="Bold"/>
+                <Label Grid.Row="0" Grid.Column="1" Text="{Binding Mileage}" TextColor="Gray"/>
+
+                <Label Grid.Row="1" Grid.Column="0" Text="Fuel Type:" FontAttributes="Bold"/>
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding FuelType}" TextColor="Gray"/>
+
+                <Label Grid.Row="2" Grid.Column="0" Text="Transmission:" FontAttributes="Bold"/>
+                <Label Grid.Row="2" Grid.Column="1" Text="{Binding Transmission}" TextColor="Gray"/>
+            </Grid>
+
+            <!-- Actions -->
+            <StackLayout Orientation="Horizontal" Spacing="10" Margin="0,18,0,0">
+                <Button Text="📞 Call Seller"
+                        BackgroundColor="#2196F3"
+                        TextColor="White"
+                        Clicked="OnCallSellerClicked"
+                        HorizontalOptions="FillAndExpand"/>
+                <Button Text="✉️ Message"
+                        BackgroundColor="#FF9800"
+          TextColor="White"
+          Clicked="OnMessageSellerClicked"
+          HorizontalOptions="FillAndExpand"/>
+            </StackLayout>
+
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
